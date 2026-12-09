@@ -139,3 +139,4 @@ https://zkmedicalbilling.github.io/zeeshan-khan.html
 https://zkmedicalbilling.github.io/medicare-parts.html
 https://zkmedicalbilling.github.io/medicaid-guide.html
 https://zkmedicalbilling.github.io/cpt-chronic-pain-management.html
+https://zkmedicalbilling.github.io/hospital-billing.html
