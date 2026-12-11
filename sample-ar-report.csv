@@ -1,0 +1,6 @@
+"Demo claim","Payer category","Age (days)","Outstanding USD","Status","Next action"
+"DEMO-001","Medicare","31–60","240.00","Denial review","Verify service documentation and applicable policy"
+"DEMO-002","Commercial plan A","61–90","385.00","Timely filing","Review payer acceptance and filing evidence"
+"DEMO-003","Commercial plan B","91+","520.00","Underpayment","Compare remittance with applicable contracted rate"
+"DEMO-004","Medicaid plan","0–30","175.00","Pending","Check claim status and next follow-up date"
+"DEMO-005","Commercial plan C","61–90","310.00","Authorization","Confirm authorization dates and scope"
