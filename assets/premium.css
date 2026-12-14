@@ -1,0 +1,68 @@
+/* ZK Premium — shared visual identity, no content or behavior changes */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
+:root{--zk-night:#10243e;--zk-blue:#2457aa;--zk-teal:#087f79;--zk-mint:#a6f2dd;--zk-cloud:#f5f8fc;--zk-border:#dce6ef;--zk-shadow:0 8px 28px #1636590c;--zk-lift:0 16px 36px #1636591a;--zk-gradient:linear-gradient(120deg,#10243e 0%,#164c78 58%,#087f79 100%);--navy:#10243e;--teal:#087f79;--ink:#263d50;--muted:#536779;--line:#dce6ef;--pale:#eaf7f4}
+html body{font-family:'DM Sans',system-ui,sans-serif;color:#263d50;background:#f8fafc;font-size:15px;line-height:1.72}
+html body.urdu,html[lang="ur"] body,html body [lang="ur"]{font-family:'Noto Nastaliq Urdu','DM Sans',sans-serif}
+html body h1,html body h2,html body h3{font-family:Manrope,'DM Sans',system-ui,sans-serif;font-weight:800;text-wrap:pretty}
+html body:not(.urdu):not([dir="rtl"]) h1{letter-spacing:-.035em}
+html body.urdu :is(h1,h2,h3),html[lang="ur"] body :is(h1,h2,h3){font-family:'Noto Nastaliq Urdu','DM Sans',sans-serif;letter-spacing:normal;line-height:1.8}
+html body button,html body input,html body select,html body textarea{font-family:inherit}
+html body :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #2463c4;outline-offset:3px}
+html body :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]){border-radius:11px}
+html body header:not(.ps-top){box-shadow:0 4px 20px #10243e0b;border-bottom:1px solid #dce6ef}
+html body .nav nav>a:hover,html body .nav nav>details>summary:hover{color:#2457aa}
+html body .category-hero{background:radial-gradient(ellipse at 92% 18%,#ccede8 0,transparent 44%),linear-gradient(115deg,#e8f0ff,#f6f9fd 58%,#e5f7f3);border-bottom:1px solid #dce6ef}
+html body .category-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.2;color:#10243e}
+html body .category-hero p{color:#425b70;font-size:16px;line-height:1.75}
+html body .category-hero .back-link{color:#2457aa}
+html body :is(.card,.category-card,.denial-card,.compare-card,.path-card,.hub-category,.specialty,.zk-resource-card,.zk-card,.panel,.feedback-form,.policy article,.cpt-roadmap-grid>div,.guide-stat-grid>div,.scenario-list article,.ps-directory,.ps-section,.ps-profile-head){border-radius:18px;box-shadow:var(--zk-shadow);border-color:var(--zk-border)}
+html body :is(.card,.category-card,.denial-card,.compare-card,.zk-resource-card,.specialty,.path-card:not(.path-featured)){transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+@media(hover:hover){html body :is(.card,.category-card,.denial-card,.compare-card,.zk-resource-card,.specialty,.path-card):hover{transform:translateY(-4px);box-shadow:var(--zk-lift);border-color:#8bcac6}}
+html body :is(.category-card,.card) p{color:#536779;font-size:14px}
+html body :is(.category-card h2,.card h3,.zk-resource-card h3){font-size:clamp(17px,1.7vw,20px);line-height:1.4}
+html body :is(.category-card .symbol,.path-icon,.zk-resource-icon){border-radius:14px;background:#e6f4f2;color:#087f79}
+html body .path-featured .path-icon{background:#ffffff20;color:#a6f2dd}
+html body .btn{background:linear-gradient(115deg,#2457aa,#087f79);color:#fff;border-radius:11px;box-shadow:0 6px 18px #164c7826}
+html body :is(.guide-table,.ref table,.zk-table table) th{background:#10243e;color:white}
+html body :is(.guide-table,.ref table,.zk-table table) tr:nth-child(even) td{background:#f0f5fa}
+html body :is(.guide-table,.ref table,.zk-table table) tbody tr:hover td{background:#e8f5f4}
+html body :is(.ref,.guide-body,.policy) h1{font-size:clamp(28px,4vw,44px);line-height:1.25;color:#10243e}
+html body :is(.ref,.guide-body,.policy) h2{color:#164c78}
+html body :is(.guide-body,.ref,.policy) p{line-height:1.8}
+html body :is(.guide-alert,.mod-intro,.icd-status,.cpt-banner){background:linear-gradient(110deg,#edf4ff,#eaf7f4);border-color:#cbdfe9;border-radius:14px}
+html body :is(.modal article,.lesson-modal article){border-radius:20px;box-shadow:0 24px 70px #071c3b45}
+html body :is(.lesson-body,.lesson-modal .lesson-body){font-size:15px;line-height:1.85}
+html body .quiz{border-radius:22px;box-shadow:0 16px 45px #10243e17}
+html body .quiz .primary{background:linear-gradient(115deg,#2457aa,#087f79);color:#fff}
+html body :is(.hero-hospital,.ps-hero){background:var(--zk-gradient);color:#fff}
+html body .ps-top{background:#10243e}
+html body.ps-page{font-size:15px;background:#f5f8fc;color:#10243e}
+html body .ps-page a,html body.ps-page a:not(.ps-payer){text-underline-offset:3px}
+html body .ps-results .ps-payer{border-radius:12px;border-color:#dce6ef}
+html body .ps-results .ps-payer:hover{background:#e8f5f4}
+html body .ps-button{border-radius:11px;background:linear-gradient(115deg,#2457aa,#087f79)}
+html body .ps-page th,html body.ps-page th{background:#e9f0f9;color:#10243e}
+html body footer:not(.ps-footer){background:linear-gradient(135deg,#10243e,#163e59);color:#e4edf4}
+/* Main landing page: stronger typography, premium surfaces and focused brand colors */
+html body .zk-contact-strip{background:linear-gradient(100deg,#10243e,#164c78 65%,#087f79)}
+html body #home.zk-corp-hero{background:radial-gradient(ellipse at 76% 22%,#22b9b93b,transparent 48%),linear-gradient(112deg,#10243e 0%,#164c78 55%,#087f79 100%)}
+html body #home .zk-hero-copy h1{font-size:clamp(34px,4.7vw,66px);line-height:1.13;letter-spacing:-.04em;color:white}
+html body.urdu #home .zk-hero-copy h1{line-height:1.8;letter-spacing:normal}
+html body #home .zk-hero-copy p{font-size:clamp(15px,1.3vw,18px);line-height:1.8;color:#e8f1f8}
+html body #home .zk-hero-actions a:first-child{background:linear-gradient(110deg,#d0f9ec,#a6f2dd);color:#10243e;border-radius:12px}
+html body #home .zk-hero-actions a:last-child{border-color:#ffffff90;border-radius:12px}
+html body #zk-services-feature .zk-showcase{border-radius:24px;border-color:#dce6ef;box-shadow:0 12px 38px #10243e0d}
+html body #zk-services-feature .zk-showcase:not(.zk-software):not(.zk-learning){background:linear-gradient(125deg,#fff,#eaf7f4)}
+html body #zk-services-feature .zk-showcase.zk-software{background:linear-gradient(125deg,#edf3ff,#fff 75%)}
+html body #zk-services-feature .zk-showcase.zk-learning{background:linear-gradient(125deg,#fff,#f2eefb)}
+html body #zk-services-feature .zk-show-copy h2,html body .zk-section-lead h2,html body #about .zk-about-copy h2{font-weight:800;letter-spacing:-.025em;line-height:1.22;color:#10243e}
+html body.urdu #zk-services-feature .zk-show-copy h2,html body.urdu .zk-section-lead h2,html body.urdu #about .zk-about-copy h2{letter-spacing:normal;line-height:1.8}
+html body #learning-paths.zk-modern-resources{background:linear-gradient(145deg,#edf3fc,#f8fafc 52%,#ebf7f4)}
+html body .zk-purpose-shell,html body .zk-calc-shell{background:radial-gradient(ellipse at 90% 15%,#2fb2b53b,transparent 55%),var(--zk-gradient);box-shadow:0 12px 36px #10243e24}
+html body #about .zk-about-visual{background:linear-gradient(140deg,#edf3ff,#dff4ee);border:1px solid #dce6ef}
+html body #reviews .review-summary{background:linear-gradient(135deg,#e6f6f2,#edf3ff);border:1px solid #dce6ef}
+html body #reviews .review-card{border-color:#dce6ef}
+html body #industry-references{background:var(--zk-gradient)!important}
+html body .zk-corp-footer{background:radial-gradient(ellipse at 85% 0%,#157c8055,transparent 50%),linear-gradient(130deg,#10243e,#153b59);border-radius:22px 22px 0 0}
+@media(max-width:620px){html body .category-hero p{font-size:14px}html body #home .zk-hero-copy h1{font-size:clamp(32px,8vw,45px)}html body :is(.category-card,.card) p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html body :is(.card,.category-card,.denial-card,.compare-card,.zk-resource-card,.specialty,.path-card){transition:none;transform:none}html body :is(.card,.category-card,.denial-card,.compare-card,.zk-resource-card,.specialty,.path-card):hover{transform:none}}
