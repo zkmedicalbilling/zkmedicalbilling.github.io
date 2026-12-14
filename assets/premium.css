@@ -1,6 +1,6 @@
 /* ZK Premium — shared visual identity, no content or behavior changes */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
-:root{--zk-night:#10243e;--zk-blue:#2457aa;--zk-teal:#087f79;--zk-mint:#a6f2dd;--zk-cloud:#f5f8fc;--zk-border:#dce6ef;--zk-shadow:0 8px 28px #1636590c;--zk-lift:0 16px 36px #1636591a;--zk-gradient:linear-gradient(120deg,#10243e 0%,#164c78 58%,#087f79 100%);--navy:#10243e;--teal:#087f79;--ink:#263d50;--muted:#536779;--line:#dce6ef;--pale:#eaf7f4}
+html:root{--zk-night:#10243e;--zk-blue:#2457aa;--zk-teal:#087f79;--zk-mint:#a6f2dd;--zk-cloud:#f5f8fc;--zk-border:#dce6ef;--zk-shadow:0 8px 28px #1636590c;--zk-lift:0 16px 36px #1636591a;--zk-gradient:linear-gradient(120deg,#10243e 0%,#164c78 58%,#087f79 100%);--navy:#10243e;--teal:#087f79;--ink:#263d50;--muted:#536779;--line:#dce6ef;--pale:#eaf7f4}
 html body{font-family:'DM Sans',system-ui,sans-serif;color:#263d50;background:#f8fafc;font-size:15px;line-height:1.72}
 html body.urdu,html[lang="ur"] body,html body [lang="ur"]{font-family:'Noto Nastaliq Urdu','DM Sans',sans-serif}
 html body h1,html body h2,html body h3{font-family:Manrope,'DM Sans',system-ui,sans-serif;font-weight:800;text-wrap:pretty}
@@ -22,7 +22,7 @@ html body :is(.category-card,.card) p{color:#536779;font-size:14px}
 html body :is(.category-card h2,.card h3,.zk-resource-card h3){font-size:clamp(17px,1.7vw,20px);line-height:1.4}
 html body :is(.category-card .symbol,.path-icon,.zk-resource-icon){border-radius:14px;background:#e6f4f2;color:#087f79}
 html body .path-featured .path-icon{background:#ffffff20;color:#a6f2dd}
-html body .btn{background:linear-gradient(115deg,#2457aa,#087f79);color:#fff;border-radius:11px;box-shadow:0 6px 18px #164c7826}
+html body .btn:not(.alt){background:linear-gradient(115deg,#2457aa,#087f79);color:#fff;border-radius:11px;box-shadow:0 6px 18px #164c7826}
 html body :is(.guide-table,.ref table,.zk-table table) th{background:#10243e;color:white}
 html body :is(.guide-table,.ref table,.zk-table table) tr:nth-child(even) td{background:#f0f5fa}
 html body :is(.guide-table,.ref table,.zk-table table) tbody tr:hover td{background:#e8f5f4}
@@ -37,7 +37,7 @@ html body .quiz .primary{background:linear-gradient(115deg,#2457aa,#087f79);colo
 html body :is(.hero-hospital,.ps-hero){background:var(--zk-gradient);color:#fff}
 html body .ps-top{background:#10243e}
 html body.ps-page{font-size:15px;background:#f5f8fc;color:#10243e}
-html body .ps-page a,html body.ps-page a:not(.ps-payer){text-underline-offset:3px}
+html body.ps-page a:not(.ps-payer){text-underline-offset:3px}
 html body .ps-results .ps-payer{border-radius:12px;border-color:#dce6ef}
 html body .ps-results .ps-payer:hover{background:#e8f5f4}
 html body .ps-button{border-radius:11px;background:linear-gradient(115deg,#2457aa,#087f79)}
@@ -66,3 +66,17 @@ html body #industry-references{background:var(--zk-gradient)!important}
 html body .zk-corp-footer{background:radial-gradient(ellipse at 85% 0%,#157c8055,transparent 50%),linear-gradient(130deg,#10243e,#153b59);border-radius:22px 22px 0 0}
 @media(max-width:620px){html body .category-hero p{font-size:14px}html body #home .zk-hero-copy h1{font-size:clamp(32px,8vw,45px)}html body :is(.category-card,.card) p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html body :is(.card,.category-card,.denial-card,.compare-card,.zk-resource-card,.specialty,.path-card){transition:none;transform:none}html body :is(.card,.category-card,.denial-card,.compare-card,.zk-resource-card,.specialty,.path-card):hover{transform:none}}
+
+/* Dedicated service and profile pages, search panel, and accessible variants */
+html body .hero:not(.zk-corp-hero){background:radial-gradient(ellipse at 88% 16%,#22aeb22b,transparent 54%),var(--zk-gradient)}
+html body .hero .btn:not(.alt){background:#a6f2dd;color:#10243e}
+html body .hero .btn.alt{background:transparent;color:#fff;border-color:#a4d4dc}
+html body :is(.tile,.report,.project){border-radius:18px;border-color:var(--zk-border);box-shadow:var(--zk-shadow)}
+html body .contact{background:linear-gradient(125deg,#eaf7f4,#edf3ff)}
+html body #zk-global-search .zk-search-shell{background:var(--zk-gradient);border-color:#24546d;box-shadow:0 12px 30px #10243e24}
+html body #zk-global-search form button{background:#a6f2dd;color:#10243e}
+html body #zk-global-search .zk-search-result{border-radius:14px}
+html body .zk-guides-tab{background:linear-gradient(120deg,#eaf7f4,#edf3ff);border-color:var(--zk-border);box-shadow:var(--zk-shadow)}
+html body.urdu .category-hero h1,html[lang="ur"] body .category-hero h1{line-height:1.8;letter-spacing:normal}
+html body footer:not(.ps-footer) a{color:#c5f0ec}
+@media print{html body{background:#fff;color:#111}html body :is(.tile,.report,.panel,.category-card){box-shadow:none}}
