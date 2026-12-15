@@ -1,0 +1,14 @@
+/* Unified homepage: one resource directory, consistent spacing. */
+.zk-directory-anchor{display:block;position:relative;height:0;scroll-margin-top:145px}
+.zk-unified-directory#learning-paths{padding:35px 0 44px;background:linear-gradient(180deg,#f5f9fa,#fff)}
+.zk-unified-directory .zk-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.zk-unified-directory .zk-resource-card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #dce7ec;border-radius:14px;background:#fff;box-shadow:0 4px 14px #102b4608;scroll-margin-top:140px}
+.zk-unified-directory .zk-card-links{margin-top:auto;padding-top:8px}
+.zk-unified-directory .zk-card-links a{overflow-wrap:anywhere}
+.zk-unified-directory .zk-resource-card h3{font-size:18px;line-height:1.35}
+.zk-unified-directory .zk-resource-card p{font-size:13px;line-height:1.5}
+.zk-directory-all{font-size:13px;color:#08756f;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zk-service-single#zk-services-feature{padding-top:28px}
+.zk-service-single .zk-showcase{margin-bottom:0}
+@media(max-width:900px){.zk-unified-directory .zk-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.zk-unified-directory .zk-resource-grid{grid-template-columns:1fr;gap:12px}.zk-unified-directory#learning-paths{padding:24px 0}.zk-unified-directory .zk-resource-card{padding:17px}.zk-directory-all{display:inline-block;margin-top:6px}}
