@@ -135,6 +135,10 @@ https://zkmedicalbilling.github.io/reference-wc-nf-4.html
 https://zkmedicalbilling.github.io/reference-wc-nf-5.html
 https://zkmedicalbilling.github.io/reference-collections.html
 https://zkmedicalbilling.github.io/reference-index.html
+https://zkmedicalbilling.github.io/payer-space.html
+https://zkmedicalbilling.github.io/cpt-covid-testing.html
+https://zkmedicalbilling.github.io/cpt-obesity-counseling.html
+https://zkmedicalbilling.github.io/cpt-advanced-services.html
 https://zkmedicalbilling.github.io/zeeshan-khan.html
 https://zkmedicalbilling.github.io/medicare-parts.html
 https://zkmedicalbilling.github.io/medicaid-guide.html
@@ -147,3 +151,5 @@ https://zkmedicalbilling.github.io/rcm-services.html
 https://zkmedicalbilling.github.io/healthcare-compliance.html
 https://zkmedicalbilling.github.io/cob-secondary-billing.html
 https://zkmedicalbilling.github.io/claim-edi-workflow.html
+https://zkmedicalbilling.github.io/payer-updates.html
+https://zkmedicalbilling.github.io/smart-code-checker.html
