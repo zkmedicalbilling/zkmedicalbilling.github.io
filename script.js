@@ -24,6 +24,7 @@ function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function setLanguage(language) {
+  language = 'en';
   currentLanguage = language;
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
@@ -33,5 +34,5 @@ function setLanguage(language) {
   toggle.textContent = language === "en" ? "اردو" : "English";
   renderArticles();
 }
-toggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ur" : "en"));
+if(toggle){toggle.hidden=true;toggle.style.display="none";toggle.textContent="English";}
 renderArticles();
