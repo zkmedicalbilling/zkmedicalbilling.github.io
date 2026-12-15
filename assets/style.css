@@ -119,4 +119,4 @@ body.urdu .compare-card ul{padding-right:20px;padding-left:0}
 @media(max-width:620px){.leadership-grid{grid-template-columns:1fr;max-width:360px;gap:18px}}
 
 /* English source content: retired language controls and duplicate translations. */
-#lang, #med-lang, #sp-lang, #hospital-lang, #medicaid-lang, #dme-lang, #bh-lang, #cpm-lang, [lang="ur"], .ar-ur, .ar-urdu, .urdu-summary, .ur {display:none!important}
+#lang, #med-lang, #sp-lang, #hospital-lang, #medicaid-lang, #dme-lang, #bh-lang, #cpm-lang, body [lang="ur"], .ar-ur, .ar-urdu, .urdu-summary, .ur {display:none!important}
