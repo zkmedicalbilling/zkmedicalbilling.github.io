@@ -3,7 +3,7 @@ const root=document.getElementById("zk-global-search");if(!root)return;
 const input=root.querySelector("#zk-global-query"),form=root.querySelector("form"),status=root.querySelector("#zk-global-status"),results=root.querySelector("#zk-global-results"),kind=root.querySelector("#zk-global-kind"),more=root.querySelector("#zk-global-more");
 const base=new URL("./",document.baseURI),normal=v=>String(v??"").normalize("NFKC").toLowerCase().replace(/\bpreventative\b/g,"preventive").replace(/[‐‑‒–—]/g,"-").replace(/\s+/g," ").trim(),compact=v=>normal(v).replace(/[\s.-]/g,"");
 let records=[],known=new Set(),started=false,finished=false,failures=[],loading=[],timer=0,limit=12,current=[],icdDetails=new Map();
-const msg=(en,ur)=>document.documentElement.lang==="ur"?ur:en;
+const msg=(en,ur)=>en;
 function add(row){if(!Array.isArray(row)||row.length<5)return;const [category,code,title,detail,url]=row.map(v=>String(v??""));let target;try{target=new URL(url,base)}catch{return}if(target.origin!==base.origin||!target.pathname.startsWith(base.pathname)||!target.pathname.endsWith(".html")&&target.pathname!==base.pathname)return;const key=[category,code,title,target.href].join("|");if(known.has(key))return;known.add(key);const head=normal(code+" "+title+" "+category),body=normal(detail);records.push({category,code,title,detail,url:target.href,head,body,full:head+" "+body,exact:compact(code)})}
 async function get(path,type){const r=await fetch(new URL(path,base),{credentials:"same-origin",cache:"no-cache"});if(!r.ok)throw Error(r.status+" "+path);return type==="json"?r.json():r.text()}
 function headingText(el){return (el?.textContent||"").replace(/\s+/g," ").trim()}
