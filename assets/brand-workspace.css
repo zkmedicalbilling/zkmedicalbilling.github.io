@@ -1,0 +1,23 @@
+/* ZK visual identity v15 — presentation only, scoped to the modern workspace pages. */
+:root{--zk-brand-navy:#10243e;--zk-brand-teal:#08756f;--zk-brand-blue:#164c78;--zk-brand-ink:#263d50;--zk-brand-cloud:#f5f8fc;--zk-brand-line:#dce6ef;--zk-brand-mint:#a6f2dd;--zk-brand-surface:linear-gradient(150deg,#fff 25%,#f0f7fa);--zk-brand-depth:0 4px 0 #d6e5ea,0 12px 26px #10243e0d}
+body.zk-brand-workspace{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--zk-brand-ink);background:var(--zk-brand-cloud);font-size:15px;line-height:1.65}
+body.zk-brand-workspace header{background:white;border-color:var(--zk-brand-line)}
+body.zk-brand-workspace header nav{min-height:40px}
+body.zk-brand-workspace .zk-brand-mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--zk-brand-navy);text-decoration:none;line-height:1.25;margin-right:auto}
+body.zk-brand-workspace .zk-brand-mark img{width:38px;height:38px;object-fit:contain;border-radius:8px}
+body.zk-brand-workspace .zk-brand-mark small{display:block;font-size:10px;letter-spacing:1px;font-weight:650;color:#536a7b;text-transform:uppercase;margin-top:3px}
+body.zk-brand-workspace .hero{background:radial-gradient(ellipse at 86% 10%,#38c2ba26,transparent 48%),linear-gradient(115deg,var(--zk-brand-navy),var(--zk-brand-blue) 65%,var(--zk-brand-teal));color:white}
+body.zk-brand-workspace .hero h1{font-weight:800;letter-spacing:-.035em;text-wrap:balance;line-height:1.15;color:white}
+body.zk-brand-workspace .hero p{color:#e2eff5}
+body.zk-brand-workspace .hero small{color:var(--zk-brand-mint);font-size:11px;letter-spacing:1.4px;font-weight:750}
+body.zk-brand-workspace main :is(.panel,.tool,.lesson,.tile,.update,.result,.sources){border-color:var(--zk-brand-line);border-radius:20px;background:var(--zk-brand-surface);box-shadow:var(--zk-brand-depth)}
+body.zk-brand-workspace main :is(h2,h3){color:var(--zk-brand-navy);font-weight:750;letter-spacing:-.02em}
+body.zk-brand-workspace :is(.symbol,.number,.format){background:linear-gradient(145deg,#35b7ad,#08756f);color:#fff;box-shadow:0 4px 0 #065b59,inset 0 2px 3px #ffffff45}
+body.zk-brand-workspace :is(button.primary,.open,a.btn,button.btn:not(.alt)){background:linear-gradient(120deg,#126e82,#08756f);color:#fff;border-color:#08756f;box-shadow:0 3px 0 #06534f;border-radius:10px}
+body.zk-brand-workspace :is(input,textarea,select):not([type=checkbox]):not([type=radio]){border-color:#b9cdd6;border-radius:10px}
+body.zk-brand-workspace :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #247ac0;outline-offset:3px}
+body.zk-brand-workspace footer{color:#536a7b;background:transparent;border-top:1px solid var(--zk-brand-line);margin-top:26px;font-size:13px}
+body.zk-brand-workspace footer a{color:var(--zk-brand-teal)}
+@media(max-width:540px){body.zk-brand-workspace .hero{padding:26px 0}body.zk-brand-workspace header nav{gap:10px}body.zk-brand-workspace header nav>a:not(.zk-brand-mark){font-size:13px}body.zk-brand-workspace .zk-brand-mark{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){body.zk-brand-workspace *,body.zk-brand-workspace *::before,body.zk-brand-workspace *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
+@media print{body.zk-brand-workspace{background:white;color:#111}body.zk-brand-workspace main :is(.panel,.tool,.lesson,.tile,.update,.result,.sources){box-shadow:none}}
