@@ -1,0 +1,41 @@
+name: Website Health Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'sitemap.txt'
+      - 'scripts/website_health.py'
+      - '.github/workflows/website-health.yml'
+permissions:
+  contents: read
+concurrency:
+  group: website-health-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run static website audit
+        run: python3 scripts/website_health.py
+      - name: Publish job summary
+        if: always()
+        run: |
+          if test -f website-health-report.md; then
+            cat website-health-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain health reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-health-report
+          path: |
+            website-health-report.json
+            website-health-report.md
+          retention-days: 14
