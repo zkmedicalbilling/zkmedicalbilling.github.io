@@ -155,3 +155,4 @@ https://zkmedicalbilling.github.io/payer-updates.html
 https://zkmedicalbilling.github.io/smart-code-checker.html
 https://zkmedicalbilling.github.io/learning-academy.html
 https://zkmedicalbilling.github.io/practice-simulator.html
+https://zkmedicalbilling.github.io/career-center.html
