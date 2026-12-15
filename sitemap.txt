@@ -153,3 +153,4 @@ https://zkmedicalbilling.github.io/cob-secondary-billing.html
 https://zkmedicalbilling.github.io/claim-edi-workflow.html
 https://zkmedicalbilling.github.io/payer-updates.html
 https://zkmedicalbilling.github.io/smart-code-checker.html
+https://zkmedicalbilling.github.io/learning-academy.html
