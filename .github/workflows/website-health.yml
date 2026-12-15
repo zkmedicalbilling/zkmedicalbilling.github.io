@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - '**.html'
+      - '**/*.js'
+      - '**/*.css'
+      - '**/*.json'
       - 'sitemap.xml'
       - 'sitemap.txt'
       - 'scripts/website_health.py'
@@ -22,6 +25,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Run static website audit
         run: python3 scripts/website_health.py
       - name: Publish job summary
