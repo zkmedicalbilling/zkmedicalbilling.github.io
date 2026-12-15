@@ -3,20 +3,30 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
-import json, sys, collections
+import json, sys, collections, subprocess, shutil, tempfile
 ROOT=Path.cwd()
 BASE="https://zkmedicalbilling.github.io"
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.ids=[]; self.links=[]; self.title=False; self.desc=False
+        self.ids=[]; self.links=[]; self.title=False; self.desc=False; self.viewport=False; self.inline_scripts=[]; self.script_parts=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if a.get("id"): self.ids.append(a["id"])
         if tag=="title": self.title=True
+        if tag=="meta" and a.get("name")=="viewport": self.viewport=True
+        if tag=="script" and not a.get("src") and a.get("type","").lower() in ("","text/javascript","application/javascript","module"):
+            self.script_parts=[]
+            self.script_module=a.get("type","").lower()=="module"
         if tag=="meta" and a.get("name")=="description" and a.get("content"): self.desc=True
         for k in ("href","src"):
             if a.get(k) and tag not in ("base",): self.links.append(a[k])
+    def handle_data(self,data):
+        if self.script_parts is not None: self.script_parts.append(data)
+    def handle_endtag(self,tag):
+        if tag=="script" and self.script_parts is not None:
+            self.inline_scripts.append(("".join(self.script_parts),self.script_module))
+            self.script_parts=None
 errors=[]; warnings=[]; pages={}; count=0
 for f in ROOT.rglob("*.html"):
     if any(x.startswith(".") for x in f.relative_to(ROOT).parts): continue
@@ -28,6 +38,7 @@ for f,p in pages.items():
     for x,n in collections.Counter(p.ids).items():
         if n>1: errors.append(f"{name}: duplicate id {x}")
     if not p.title or not p.desc: warnings.append(f"{name}: missing title or description")
+    if not p.viewport: warnings.append(f"{name}: missing viewport metadata")
     for link in p.links:
         u=urlsplit(link)
         if u.scheme not in ("","http","https") or (u.netloc and u.netloc!="zkmedicalbilling.github.io"): continue
@@ -53,9 +64,27 @@ try:
         if f.is_dir(): f=f/"index.html"
         if not f.is_file(): errors.append(f"Missing sitemap page {url}")
 except Exception as e: errors.append(f"Sitemap error: {e}")
-report={"pages_scanned":len(pages),"local_references_checked":count,"errors":sorted(set(errors)),"warnings":sorted(set(warnings))}
+# Parse JavaScript without executing website code.
+js_checked=0
+if shutil.which("node"):
+    with tempfile.TemporaryDirectory() as tmp:
+        for f,p in pages.items():
+            for i,(source,module) in enumerate(p.inline_scripts,1):
+                if not source.strip(): continue
+                temp=Path(tmp)/("inline.mjs" if module else "inline.js")
+                temp.write_text(source,encoding="utf-8")
+                result=subprocess.run(["node","--check",str(temp)],capture_output=True,text=True)
+                js_checked+=1
+                if result.returncode: errors.append(f"{f.relative_to(ROOT)}: inline script {i} syntax error: {result.stderr[:300]}")
+        for f in (ROOT/"assets").rglob("*.js"):
+            result=subprocess.run(["node","--check",str(f)],capture_output=True,text=True)
+            js_checked+=1
+            if result.returncode: errors.append(f"{f.relative_to(ROOT)}: JavaScript syntax error: {result.stderr[:300]}")
+else:
+    warnings.append("Node.js unavailable: JavaScript syntax checks skipped")
+report={"javascript_checked":js_checked,"pages_scanned":len(pages),"local_references_checked":count,"errors":sorted(set(errors)),"warnings":sorted(set(warnings))}
 Path("website-health-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
-summary=f"## Website health report\n\nPages scanned: {len(pages)} | Local references: {count} | Errors: {len(report['errors'])} | Warnings: {len(report['warnings'])}\n\n"
+summary=f"## Website health report\n\nPages scanned: {len(pages)} | Local references: {count} | JavaScript checks: {js_checked} | Errors: {len(report['errors'])} | Warnings: {len(report['warnings'])}\n\n"
 for key in ("errors","warnings"):
     summary+=f"### {key.title()}\n"+("\n".join("- "+x.replace("\n"," ") for x in report[key][:100]) or "None")+"\n\n"
 Path("website-health-report.md").write_text(summary,encoding="utf-8")
