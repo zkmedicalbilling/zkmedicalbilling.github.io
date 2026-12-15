@@ -1,0 +1,17 @@
+/* Certificate-only display: natural aspect ratios, no decorative cards or image cropping. */
+.zk-cert-only{background:transparent!important;border:0!important;box-shadow:none!important;padding:20px 0!important;margin:0;scroll-margin-top:120px}
+.zk-cert-motion{width:100%;max-width:100%;overflow:hidden}
+.zk-cert-viewport{width:100%;overflow:hidden}
+.zk-cert-loop{display:flex;align-items:center;width:max-content;max-width:none;animation:zkCertScroll 36s linear infinite;will-change:transform}
+.zk-cert-loop-group{display:flex;align-items:center;flex:none;gap:18px;padding-right:18px}
+.zk-cert-image{display:block!important;flex:0 0 auto;line-height:0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible;border-radius:0!important}
+.zk-cert-image img{display:block!important;width:auto!important;max-width:none!important;height:clamp(150px,15vw,230px)!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:0!important}
+.zk-cert-image:focus-visible{outline:3px solid #0d8c93;outline-offset:3px}
+.zk-cert-motion:hover .zk-cert-loop,.zk-cert-motion:focus-within .zk-cert-loop{animation-play-state:paused}
+@keyframes zkCertScroll{from{transform:translateX(0)}to{transform:translateX(-33.333333333%)}}
+.zk-cert-static h2{margin-bottom:16px}
+.zk-cert-gallery{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px}
+.zk-cert-static .zk-cert-image{max-width:100%}
+.zk-cert-static .zk-cert-image img{max-width:100%!important;height:auto!important;width:auto!important;max-height:220px}
+@media(max-width:600px){.zk-cert-only{padding:12px 0!important}.zk-cert-loop-group{gap:10px;padding-right:10px}.zk-cert-image img{height:150px!important}.zk-cert-static .zk-cert-image img{height:auto!important;max-height:190px}}
+@media(prefers-reduced-motion:reduce){.zk-cert-loop{animation:none;will-change:auto}.zk-cert-viewport{overflow-x:auto}.zk-cert-loop-group[aria-hidden="true"]{display:none}}
